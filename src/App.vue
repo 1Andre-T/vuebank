@@ -45,6 +45,14 @@ const { showWarning, secondsLeft, staySignedIn } = useInactivity(
               Resumen
             </RouterLink>
             <RouterLink
+              v-if="authStore.user?.role === 'client'"
+              to="/transfer"
+              class="text-slate-300 hover:text-white transition"
+               active-class="text-white font-semibold"
+            >
+              Transferir
+            </RouterLink>
+            <RouterLink
               v-if="authStore.isAnalyst"
               to="/approvals"
               class="text-slate-300 hover:text-white transition"

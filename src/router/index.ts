@@ -34,6 +34,12 @@ const router = createRouter({
       meta: { requiresAuth: true, roles: ['analyst'] },
     },
     {
+      path: '/transfer',
+      name: 'transfer',
+      component: () => import('@/views/TransferView.vue'),
+      meta: { requiresAuth: true, roles: ['client'] },
+    },
+    {
       path: '/:pathMatch(.*)*',
       redirect: '/dashboard',
     },
