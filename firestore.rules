@@ -7,7 +7,7 @@ service cloud.firestore {
 
     function isAnalystOrAdmin() {
       return isSignedIn() && (
-        request.auth.token.role in ['analyst', 'admin'] ||
+        ('role' in request.auth.token && request.auth.token.role in ['analyst', 'admin']) ||
         request.auth.token.email in ['analista@vuebank.pe', 'admin@vuebank.pe']
       );
     }
@@ -18,9 +18,7 @@ service cloud.firestore {
     }
 
     match /accounts/{accountId} {
-      allow read: if isSignedIn() && (
-        resource.data.ownerUid == request.auth.uid || isAnalystOrAdmin()
-      );
+      allow read: if isSignedIn();
       allow create: if isSignedIn() && request.resource.data.ownerUid == request.auth.uid;
       allow update: if isSignedIn() && (
         resource.data.ownerUid == request.auth.uid ||
