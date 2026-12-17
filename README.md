@@ -1,42 +1,26 @@
-# vuebank
+# VueBank — Banca por Internet (Vue 3 + TypeScript + Firebase)
 
-This template should help get you started developing with Vue 3 in Vite.
+Aplicación web de banca digital desarrollada con Vue 3 (Composition API), TypeScript, Pinia, Vue Router, Tailwind CSS, VeeValidate + Zod, Axios y Firebase (Authentication, Firestore y Hosting).
 
-## Recommended IDE Setup
+## Funcionalidades Principales
+- **Autenticación y Roles:** Inicio de sesión con Firebase Auth y control de acceso por rol (`client`, `analyst`, `admin`).
+- **Seguridad de Sesión:** Cierre automático tras 5 minutos de inactividad con alerta previa al minuto 4.
+- **Posición Consolidada y Movimientos:** Saldos en céntimos enteros (`PEN` y `USD`), ocultamiento de saldos persistente en `localStorage`, filtros por cuenta, tipo y periodo (7, 30, 90 días) con paginación.
+- **Transferencias en 3 Pasos:** Validación con VeeValidate + Zod y ejecución atómica con `runTransaction`. Operaciones mayores a `S/ 5,000.00` o `US$ 1,500.00` quedan pendientes para aprobación del analista.
+- **Bandeja del Analista (`/approvals`):** Revisión, aprobación atómica o rechazo con motivo.
+- **Tipo de Cambio:** Consumo de `https://open.er-api.com/v6/latest/USD` mediante Axios con caché en Pinia (TTL 15 min) y conversor `USD ↔ PEN`.
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## Usuarios de Prueba
+*(Usa la contraseña que registraste en Firebase Authentication)*
 
-## Recommended Browser Setup
+| Rol | Correo | Acceso |
+| :--- | :--- | :--- |
+| Cliente 1 | `cliente1@vuebank.pe` | Resumen, Movimientos y Transferencias |
+| Cliente 2 | `cliente2@vuebank.pe` | Resumen, Movimientos y Transferencias |
+| Analista | `analista@vuebank.pe` | Bandeja de Aprobaciones (`/approvals`) |
+| Administrador | `admin@vuebank.pe` | Vista operativa administrativa |
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
-
-## Type Support for `.vue` Imports in TS
-
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
+## Ejecución Local
+```bash
 npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
 npm run dev
-```
-
-### Type-Check, Compile and Minify for Production
-
-```sh
-npm run build
-```

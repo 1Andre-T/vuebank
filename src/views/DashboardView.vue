@@ -4,6 +4,7 @@ import { useAuthStore } from '@/stores/auth'
 import { useBankStore } from '@/stores/bank'
 import { seedUserBankingData } from '@/services/seed'
 import { formatDateTime, formatMoney, maskAccountNumber } from '@/utils/money'
+import ExchangeRateCard from '@/components/ExchangeRateCard.vue'
 
 const authStore = useAuthStore()
 const bankStore = useBankStore()
@@ -165,6 +166,8 @@ onMounted(async () => {
           </div>
         </button>
       </div>
+
+      <ExchangeRateCard />
 
       <!-- Sección de Movimientos -->
       <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
